@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Mis sitios — DunnoMap{% endblock %}
+
+{% block content %}
+<div class="table-page">
+  <h1 class="display">Mis restaurantes</h1>
+
+  {% if sitios %}
+  <div class="card table-card">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Restaurante</th>
+          <th>Categoría</th>
+          <th>Ciudad</th>
+          <th>Estado</th>
+          <th>Precio</th>
+          <th>Nota</th>
+          <th class="col-actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in sitios %}
+        <tr>
+          <td class="cell-name">{{ s.nombre }}
+            {% if s.lat is none or s.lat != s.lat %}<span class="pin-warn" title="Sin ubicar en el mapa">⚠</span>{% endif %}
+          </td>
+          <td>{{ s.categoria }}</td>
+          <td>{{ s.ciudad }}</td>
+          <td>
+            <span class="badge badge-{{ s.tipo }}">
+              {{ 'Probado' if s.tipo == 'visitado' else 'Por probar' }}
+            </span>
+          </td>
+          <td>{% if s.precio is not none and s.precio == s.precio %}{{ '%.2f'|format(s.precio) }} €{% else %}—{% endif %}</td>
+          <td class="cell-rating">
+            {% if s.nota is not none %}<strong>{{ s.nota }}</strong>/10{% else %}—{% endif %}
+          </td>
+          <td class="col-actions">
+            <a class="btn btn-ghost btn-sm" href="{{ url_for('editar_sitio', site_id=s.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('borrar_sitio', site_id=s.id) }}"
+                  onsubmit="return confirm('¿Borrar «{{ s.nombre }}»?');" style="display:inline;">
+              <button class="btn btn-danger btn-sm" type="submit">Borrar</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="empty">Todavía no has añadido ningún restaurante. <a href="{{ url_for('nuevo_sitio') }}">Añade el primero</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

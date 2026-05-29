@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}DunnoMap — Tu mapa personal{% endblock %}
+
+{% block content %}
+<div class="layout">
+  <aside class="sidebar">
+    <h1 class="display">Tus restaurantes,<br>en el mapa</h1>
+
+    <section class="stats">
+      <div class="stat-card stat-visitados">
+        <span class="stat-value">{{ stats.visitados }}</span>
+        <span class="stat-label">Probados</span>
+      </div>
+      <div class="stat-card stat-deseos">
+        <span class="stat-value">{{ stats.deseos }}</span>
+        <span class="stat-label">Por probar</span>
+      </div>
+      <div class="stat-card stat-rating">
+        <span class="stat-value">{{ stats.nota_media if stats.nota_media is not none else '—' }}</span>
+        <span class="stat-label">Nota media</span>
+      </div>
+    </section>
+
+    <section class="recos">
+      <h2 class="section-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.6 6.6L21 9.3l-5 4.4L17.5 21 12 17.3 6.5 21 8 13.7l-5-4.4 6.4-.7z"/>
+        </svg>
+        Deberías probar
+      </h2>
+      {% if recomendaciones %}
+        <ul class="reco-list">
+          {% for r in recomendaciones %}
+            <li class="reco-item">
+              <div class="reco-head">
+                <span class="reco-name">{{ r.nombre }}</span>
+                <span class="reco-score">{{ r.score | round | int }}</span>
+              </div>
+              <span class="reco-cat">{{ r.categoria }}</span>
+              <p class="reco-why">{{ r.motivo }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">Añade restaurantes que ya has probado con buena nota y otros a los que quieras ir para recibir recomendaciones.</p>
+      {% endif %}
+    </section>
+  </aside>
+
+  <section class="map-wrap">
+    <iframe class="map-frame" src="{{ url_for('mapa') }}" title="Mapa de DunnoMap" loading="lazy"></iframe>
+  </section>
+</div>
+{% endblock %}

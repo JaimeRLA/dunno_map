@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}{{ accion }} restaurante — DunnoMap{% endblock %}
+
+{# Muestra un valor numérico o cadena vacía (evita pintar 'nan' de pandas). #}
+{% macro val(v) %}{{ v if v is not none and v == v else '' }}{% endmacro %}
+
+{% block content %}
+<div class="form-page">
+  <form class="card form" method="post" novalidate>
+    <h1 class="display">{{ accion }} un restaurante</h1>
+
+    <div class="field">
+      <label for="nombre">Nombre del restaurante <span class="req">*</span></label>
+      <input type="text" id="nombre" name="nombre" required
+             value="{{ sitio.nombre or '' }}" placeholder="Casa Lucio">
+      <small class="hint">Lo ubicamos por su nombre. Añade la ciudad para acertar mejor.</small>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="categoria">Categoría</label>
+        <input type="text" id="categoria" name="categoria" list="categorias-list"
+               value="{{ sitio.categoria or 'Restaurante' }}" placeholder="Restaurante">
+        <datalist id="categorias-list">
+          {% for c in categorias %}<option value="{{ c }}">{% endfor %}
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="ciudad">Ciudad o zona</label>
+        <input type="text" id="ciudad" name="ciudad"
+               value="{{ sitio.ciudad or '' }}" placeholder="Madrid">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="tipo">Estado</label>
+        <select id="tipo" name="tipo" onchange="toggleValoracion()">
+          <option value="visitado" {% if sitio.tipo == 'visitado' %}selected{% endif %}>Ya he comido aquí</option>
+          <option value="deseo" {% if sitio.tipo == 'deseo' %}selected{% endif %}>Quiero ir</option>
+        </select>
+      </div>
+      <div class="field" id="precio-field">
+        <label for="precio">Precio por persona (€)</label>
+        <input type="number" step="0.01" min="0" id="precio" name="precio"
+               value="{{ val(sitio.precio) }}" placeholder="32.00">
+      </div>
+    </div>
+
+    <fieldset class="field" id="valoracion-fields">
+      <legend>Valoración (0 - 10)</legend>
+      <div class="field-row field-row-3">
+        <div class="field">
+          <label for="local">Local</label>
+          <input type="number" step="0.1" min="0" max="10" id="local" name="local"
+                 value="{{ val(sitio.local) }}" placeholder="8.0">
+        </div>
+        <div class="field">
+          <label for="calidad">Calidad</label>
+          <input type="number" step="0.1" min="0" max="10" id="calidad" name="calidad"
+                 value="{{ val(sitio.calidad) }}" placeholder="8.5">
+        </div>
+        <div class="field">
+          <label for="precio_cantidad">Precio / Cantidad</label>
+          <input type="number" step="0.1" min="0" max="10" id="precio_cantidad" name="precio_cantidad"
+                 value="{{ val(sitio.precio_cantidad) }}" placeholder="9.0">
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="notas">Notas</label>
+      <textarea id="notas" name="notas" rows="2" placeholder="Platos destacados, consejos, pegas...">{{ sitio.notas or '' }}</textarea>
+    </div>
+
+    {% if sitio.id %}
+    <div class="ubicacion-box">
+      <div class="ubicacion-estado">
+        {% if sitio.lat is not none and sitio.lat == sitio.lat %}
+          <span class="ubicacion-ok">📍 Ubicado en {{ '%.4f'|format(sitio.lat) }}, {{ '%.4f'|format(sitio.lon) }}</span>
+        {% else %}
+          <span class="ubicacion-ko">⚠ Sin ubicar en el mapa</span>
+        {% endif %}
+      </div>
+      <button class="btn btn-ghost btn-sm" type="submit" name="relocalizar" value="1">
+        Elegir otra ubicación
+      </button>
+    </div>
+    {% endif %}
+
+    <details class="coords-details" {% if sitio.id and (sitio.lat is none or sitio.lat != sitio.lat) %}open{% endif %}>
+      <summary>Coordenadas manuales (opcional)</summary>
+      <div class="field-row">
+        <div class="field">
+          <label for="lat">Latitud</label>
+          <input type="text" id="lat" name="lat" value="{{ val(sitio.lat) }}" placeholder="40.4152">
+        </div>
+        <div class="field">
+          <label for="lon">Longitud</label>
+          <input type="text" id="lon" name="lon" value="{{ val(sitio.lon) }}" placeholder="-3.6844">
+        </div>
+      </div>
+      <small class="hint">Si dejas esto vacío buscamos el restaurante por su nombre y, si hay varios, te dejamos elegir.</small>
+    </details>
+
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="{{ url_for('index') }}">Cancelar</a>
+      <button class="btn btn-cta" type="submit">{{ accion }}</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  function toggleValoracion() {
+    var esVisitado = document.getElementById('tipo').value === 'visitado';
+    document.getElementById('valoracion-fields').style.display = esVisitado ? '' : 'none';
+    document.getElementById('precio-field').style.display = esVisitado ? '' : 'none';
+  }
+  toggleValoracion();
+</script>
+{% endblock %}

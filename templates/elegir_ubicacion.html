@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Elegir ubicación — DunnoMap{% endblock %}
+
+{% macro val(v) %}{{ v if v is not none and v == v else '' }}{% endmacro %}
+
+{% block content %}
+<div class="form-page">
+  <div class="card">
+    <h1 class="display">¿Cuál es «{{ datos.nombre }}»?</h1>
+    <p class="hint" style="margin-bottom:1.25rem;">
+      Encontramos varios sitios con ese nombre. Elige el correcto para colocarlo en el mapa.
+    </p>
+
+    <form method="post" action="{{ accion_url }}">
+      {# Conservamos todos los datos del restaurante mientras se elige la ubicación. #}
+      <input type="hidden" name="nombre" value="{{ datos.nombre or '' }}">
+      <input type="hidden" name="categoria" value="{{ datos.categoria or '' }}">
+      <input type="hidden" name="ciudad" value="{{ datos.ciudad or '' }}">
+      <input type="hidden" name="precio" value="{{ val(datos.precio) }}">
+      <input type="hidden" name="local" value="{{ val(datos.local) }}">
+      <input type="hidden" name="calidad" value="{{ val(datos.calidad) }}">
+      <input type="hidden" name="precio_cantidad" value="{{ val(datos.precio_cantidad) }}">
+      <input type="hidden" name="tipo" value="{{ datos.tipo or 'visitado' }}">
+      <input type="hidden" name="notas" value="{{ datos.notas or '' }}">
+
+      <ul class="cand-list">
+        {% for c in candidatos %}
+        <li class="cand-item">
+          <label class="cand-label">
+            <input type="radio" name="coords" value="{{ c.lat }},{{ c.lon }}" {% if loop.first %}checked{% endif %}>
+            <span class="cand-body">
+              {% if c.nombre %}<span class="cand-name">{{ c.nombre }}</span>{% endif %}
+              <span class="cand-addr">{{ c.label }}</span>
+              <a class="cand-link" href="https://www.google.com/maps/search/?api=1&query={{ c.lat }},{{ c.lon }}"
+                 target="_blank" rel="noopener">Ver en Google Maps ↗</a>
+            </span>
+          </label>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <div class="form-actions">
+        <a class="btn btn-ghost" href="{{ url_for('index') }}">Cancelar</a>
+        <button class="btn btn-cta" type="submit">Usar esta ubicación</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

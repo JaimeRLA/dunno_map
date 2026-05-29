@@ -1,0 +1,25 @@
+id,ciudad,categoria,nombre,precio,local,calidad,precio_cantidad,notas,tipo,lat,lon
+2,Madrid,Restaurante,Hamburguesa Nostra,31.8,7.0,8.0,8.0,Salsas ilimitadas,visitado,40.4798177,-3.7080576
+3,Madrid,Restaurante,Tiki Tako,19.1,8.2,8.2,9.8,"Salsas, agua cara, rápido",visitado,40.4394812,-3.7129245
+4,Madrid,Restaurante,Sumo Heron City (Noche),49.1,7.5,7.5,8.1,"Agua cara, nos echaron, gunkan atún",visitado,40.5165412,-3.8978184
+5,Madrid,Restaurante,Urban Poke Gran Plaza 2,,5.5,4.8,4.0,nan,visitado,40.491410599999995,-3.8987461000000003
+6,Alicante,Restaurante,La Terrera Gourmet,15.0,8.0,8.5,9.0,Menú del día a 15€,visitado,,
+7,Madrid,Restaurante,Pato Laqueado Sushi Salvaje,38.9,9.0,8.2,8.0,,visitado,40.4424422,-3.8460059
+8,Madrid,Restaurante,Oktoberfest,40.0,6.8,6.9,7.0,,visitado,40.4454029,-3.7141976
+9,Madrid,Restaurante,Qiqihary Korean BBQ,58.1,9.0,8.2,8.4,"Mejor entre semana, calamar gigante, experiencia TikTok",visitado,,
+10,Madrid,Restaurante,Tagliatella Heron Diversia,56.0,6.4,7.5,6.5,,visitado,40.5306369,-3.6379075
+11,Madrid,Restaurante,Sra Smith,68.8,8.6,9.0,8.0,"Muy llenos, mucho para compartir",visitado,40.4204244,-3.6955787
+12,Madrid,Restaurante,Hotpot,50.0,,,,,visitado,40.4239947,-3.7091052
+13,Madrid,Restaurante,Sitio Casa Abuela,57.0,7.0,8.0,7.0,"Roca tarta de queso, tardaron bastante, faltaban cosas",visitado,,
+14,Madrid,Restaurante,RIU,88.0,9.5,8.0,6.8,Tardaron bastante,visitado,40.4241962,-3.7110306
+15,Madrid,Restaurante,Poke Casa Cris,,,,,,visitado,,
+16,Madrid,Restaurante,Mexicano,,,,,,visitado,40.4522677,-3.7011709
+17,Madrid,Restaurante,Italiano Mafia,,,,,,visitado,,
+18,Cantabria,Restaurante,Casa Tomás,,,,,,visitado,43.2861288,-3.5394517000000003
+20,Cantabria,Restaurante,Casa Pardo Gibaja,,,,,,visitado,43.2770462,-3.4365572
+21,Madrid,Restaurante,Alcaravea,,,,,,visitado,40.4390302,-3.7106286
+22,Madrid,Croquetas,Refugio,8.5,,3.0,,Número: 8,visitado,40.4407363,-3.707756399999999
+23,Londres,Restaurante,Ibérica,75.71,8.5,9.4,8.0,Bebida alcohólica,visitado,51.5056537,-0.0220095
+24,Londres,Restaurante,Cinquecento Notting Hill,37.24,7.6,8.2,7.3,,visitado,,
+25,Londres,Restaurante,Honest Burger,28.27,5.8,7.5,8.0,,visitado,51.510706,-0.1372234
+26,Madrid,Restaurante,Bizzo Canalla,32.0,6.0,6.0,9.2,,visitado,40.4395168,-3.7141688
